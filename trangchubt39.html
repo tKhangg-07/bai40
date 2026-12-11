@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập 39 - Trang Chủ Tổng Hợp T4-T8 & K4-K8</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      padding: 18px 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .student-info {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .student-info strong {
+      color: #ffffff;
+    }
+
+    main {
+      max-width: 1000px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .hero-card h1 {
+      font-size: 22px;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .hero-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .btn-back {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    .btn-back:hover {
+      background: #bae6fd;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .menu-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .menu-box h2 {
+      font-size: 18px;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    .link-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .link-list a:hover {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+      transform: translateX(3px);
+    }
+
+    .link-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--surface);
+      border-top: 1px solid #e2e8f0;
+    }
+
+    @media (max-width: 720px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <div style="font-size: 20px; font-weight: 700;">Bài Tập 39 — Trang Chủ Tổng Hợp</div>
+        <div style="font-size: 13px; opacity: 0.9;">Danh mục liên kết các bài thực hành JavaScript (T4–T8 & K4–K8)</div>
+      </div>
+
+      <div class="student-info">
+        <div><strong>Họ và tên:</strong> Nguyễn Vũ Tấn Khang</div>
+        <div><strong>Mã SV:</strong> 241A010156</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-card">
+      <div>
+        <h1>Menu Điều Hướng Bài Tập</h1>
+        <p>Chọn từng bài tập ở hai nhóm bên dưới để mở trang kết quả tương ứng.</p>
+      </div>
+      <a href="index.html" class="btn-back">← Về trang ClinicCare</a>
+    </div>
+
+    <div class="menu-grid">
+      <!-- Nhóm bài tập T4 - T8 -->
+      <div class="menu-box">
+        <h2>Nhóm Bài Tập T4 – T8</h2>
+        <ul class="link-list">
+          <li>
+            <a href="t4.html">
+              <span>Bài tập T4: Chuyển đổi Dark Mode</span>
+              <span class="link-tag">t4.html</span>
+            </a>
+          </li>
+          <li>
+            <a href="t5.html">
+              <span>Bài tập T5: Đồng hồ đếm ngược</span>
+              <span class="link-tag">t5.html</span>
+            </a>
+          </li>
+          <li>
+            <a href="t6.html">
+              <span>Bài tập T6: Kiểm tra số chẵn/lẻ</span>
+              <span class="link-tag">t6.html</span>
+            </a>
+          </li>
+          <li>
+            <a href="t7.html">
+              <span>Bài tập T7: Tính tổng mảng</span>
+              <span class="link-tag">t7.html</span>
+            </a>
+          </li>
+          <li>
+            <a href="t8.html">
+              <span>Bài tập T8: Tạo bảng cửu chương</span>
+              <span class="link-tag">t8.html</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Nhóm bài tập K4 - K8 -->
+      <div class="menu-box">
+        <h2>Nhóm Bài Tập K4 – K8</h2>
+        <ul class="link-list">
+          <li>
+            <a href="k4.html">
+              <span>Bài tập K4: Phân Trang Danh Sách</span>
+              <span class="link-tag">k4.html</span>
+            </a>
+          </li>
+          <li>
+            <a href="k5.html">
+              <span>Bài tập K5: Kéo Thả (Drag and Drop)</span>
+              <span class="link-tag">k5.html</span>
+            </a>
+          </li>
+          <li>
+            <a href="k6.html">
+              <span>Bài tập K6: Xử Lý Sự Kiện Bàn Phím</span>
+              <span class="link-tag">k6.html</span>
+            </a>
+          </li>
+          <li>
+            <a href="k7.html">
+              <span>Bài tập K7: Hiệu Ứng Parallax Scrolling</span>
+              <span class="link-tag">k7.html</span>
+            </a>
+          </li>
+          <li>
+            <a href="k8.html">
+              <span>Bài tập K8: Tính Chỉ Số BMI và Phân Loại</span>
+              <span class="link-tag">k8.html</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Bài tập 39 • Nguyễn Vũ Tấn Khang
+  </footer>
+
+</body>
+</html>
