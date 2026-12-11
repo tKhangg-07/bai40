@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập T8: Tạo bảng cửu chương</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    #bang-cuu-chuong {
+      margin-top: 12px;
+      padding: 16px;
+      width: 240px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background-color: #f9f9f9;
+    }
+    .dong-phep-tinh {
+      font-size: 16px;
+      padding: 4px 0;
+      border-bottom: 1px dashed #e0e0e0;
+    }
+    .dong-phep-tinh:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Bảng cửu chương</h2>
+  <div id="bang-cuu-chuong"></div>
+
+  <script>
+    const so = 7;
+    const divBang = document.getElementById('bang-cuu-chuong');
+
+    // Tạo tiêu đề bên trong div
+    const tieuDe = document.createElement('h3');
+    tieuDe.textContent = 'Bảng cửu chương ' + so;
+    tieuDe.style.marginTop = '0';
+    divBang.appendChild(tieuDe);
+
+    // Dùng vòng lặp for từ 1 đến 10 để tạo từng dòng phép nhân
+    for (let i = 1; i <= 10; i++) {
+      const dong = document.createElement('div');
+      dong.className = 'dong-phep-tinh';
+      dong.textContent = `${so} x ${i} = ${so * i}`;
+      divBang.appendChild(dong);
+    }
+  </script>
+
+</body>
+</html>

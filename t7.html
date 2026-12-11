@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập T7: Tính tổng mảng</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    .ket-qua {
+      margin-top: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #007bff;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Tính tổng các phần tử trong mảng</h2>
+  <p id="hien-thi-mang"></p>
+  <p class="ket-qua" id="hien-thi-tong"></p>
+
+  <script>
+    // 1. Khai báo mảng số
+    const numbers = [1, 5, 10, 2];
+
+    // 2. Tính tổng bằng phương thức reduce()
+    const tong = numbers.reduce(function (accumulator, currentValue) {
+      return accumulator + currentValue;
+    }, 0);
+
+    // 3. Hiển thị mảng và tổng ra màn hình
+    document.getElementById('hien-thi-mang').textContent =
+      'Mảng đã khai báo: [' + numbers.join(', ') + ']';
+    document.getElementById('hien-thi-tong').textContent =
+      'Tổng các phần tử: ' + tong;
+  </script>
+
+</body>
+</html>

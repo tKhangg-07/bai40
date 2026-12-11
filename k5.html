@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập K5: Kéo Thả (Drag and Drop)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      height: 100vh;
+      overflow: hidden;
+      background-color: #f4f6f8;
+    }
+
+    .draggable-box {
+      position: absolute;
+      top: 100px;
+      left: 100px;
+      width: 160px;
+      height: 160px;
+      background-color: #007bff;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-radius: 10px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+      cursor: grab;
+      user-select: none; /* Ngăn bôi đen chữ khi kéo */
+      font-weight: bold;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+
+    .draggable-box.dragging {
+      cursor: grabbing;
+      background-color: #0056b3;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Kéo và thả khối vuông bên dưới đến vị trí mới</h2>
+
+  <div id="box" class="draggable-box">
+    Kéo tôi đi!
+  </div>
+
+  <script>
+    const box = document.getElementById('box');
+
+    let isDragging = false;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    // 1. Khi nhấn chuột xuống phần tử
+    box.addEventListener('mousedown', function (e) {
+      isDragging = true;
+      box.classList.add('dragging');
+
+      // Tính khoảng cách từ con trỏ chuột đến mép trái và mép trên của thẻ div
+      offsetX = e.clientX - box.offsetLeft;
+      offsetY = e.clientY - box.offsetTop;
+    });
+
+    // 2. Khi di chuyển chuột trên toàn màn hình (document)
+    document.addEventListener('mousemove', function (e) {
+      if (!isDragging) return;
+
+      // Tính tọa độ mới dựa trên vị trí chuột trừ đi độ lệch ban đầu
+      let newLeft = e.clientX - offsetX;
+      let newTop = e.clientY - offsetY;
+
+      // Giới hạn không cho kéo vượt ra ngoài khung nhìn trình duyệt
+      const maxLeft = window.innerWidth - box.offsetWidth;
+      const maxTop = window.innerHeight - box.offsetHeight;
+
+      newLeft = Math.max(0, Math.min(newLeft, maxLeft));
+      newTop = Math.max(0, Math.min(newTop, maxTop));
+
+      // Cập nhật vị trí cho phần tử
+      box.style.left = newLeft + 'px';
+      box.style.top = newTop + 'px';
+    });
+
+    // 3. Khi nhả chuột ra (thả phần tử)
+    document.addEventListener('mouseup', function () {
+      if (isDragging) {
+        isDragging = false;
+        box.classList.remove('dragging');
+      }
+    });
+  </script>
+
+</body>
+</html>

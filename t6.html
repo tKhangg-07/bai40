@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập T6: Kiểm tra số chẵn/lẻ</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    input[type="number"] {
+      padding: 8px 12px;
+      font-size: 16px;
+      width: 220px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      padding: 8px 16px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      margin-left: 6px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #ket-qua {
+      margin-top: 16px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Kiểm tra số chẵn / lẻ</h2>
+  <input type="number" id="so-nhap" placeholder="Nhập một số nguyên...">
+  <button id="btn-kiem-tra">Kiểm tra</button>
+
+  <p id="ket-qua"></p>
+
+  <script>
+    const soNhap = document.getElementById('so-nhap');
+    const btnKiemTra = document.getElementById('btn-kiem-tra');
+    const ketQua = document.getElementById('ket-qua');
+
+    btnKiemTra.addEventListener('click', function () {
+      const giaTri = soNhap.value.trim();
+
+      // Kiểm tra nếu người dùng chưa nhập gì
+      if (giaTri === '') {
+        ketQua.textContent = 'Vui lòng nhập một số.';
+        ketQua.style.color = '#dc3545';
+        return;
+      }
+
+      const so = Number(giaTri);
+
+      // Kiểm tra có phải số hợp lệ và là số nguyên hay không
+      if (Number.isNaN(so) || !Number.isInteger(so)) {
+        ketQua.textContent = 'Vui lòng nhập một số nguyên hợp lệ.';
+        ketQua.style.color = '#dc3545';
+        return;
+      }
+
+      // Kiểm tra chẵn hay lẻ bằng toán tử chia lấy dư (%)
+      if (so % 2 === 0) {
+        ketQua.textContent = 'Số chẵn';
+        ketQua.style.color = '#28a745';
+      } else {
+        ketQua.textContent = 'Số lẻ';
+        ketQua.style.color = '#007bff';
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập K8: Tính Chỉ Số BMI và Phân Loại</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      line-height: 1.6;
+      background-color: #f4f6f8;
+      color: #222222;
+    }
+
+    .bmi-card {
+      max-width: 420px;
+      background-color: #ffffff;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 9px 12px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px 16px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      background-color: #007bff;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #ket-qua {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 6px;
+      background-color: #f8f9fa;
+      display: none;
+    }
+
+    .bmi-value {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .bmi-category {
+      font-size: 16px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bmi-card">
+    <h2>Tính Chỉ Số BMI</h2>
+
+    <div class="form-group">
+      <label for="can-nang">Cân nặng (kg):</label>
+      <input type="number" id="can-nang" step="0.1" min="1" placeholder="Ví dụ: 60">
+    </div>
+
+    <div class="form-group">
+      <label for="chieu-cao">Chiều cao (m):</label>
+      <input type="number" id="chieu-cao" step="0.01" min="0.5" placeholder="Ví dụ: 1.70">
+    </div>
+
+    <button id="btn-tinh-bmi">Tính BMI</button>
+
+    <div id="ket-qua">
+      <div class="bmi-value" id="bmi-so"></div>
+      <div class="bmi-category" id="bmi-phan-loai"></div>
+    </div>
+  </div>
+
+  <script>
+    const inputCanNang = document.getElementById('can-nang');
+    const inputChieuCao = document.getElementById('chieu-cao');
+    const btnTinhBmi = document.getElementById('btn-tinh-bmi');
+    const divKetQua = document.getElementById('ket-qua');
+    const divBmiSo = document.getElementById('bmi-so');
+    const divBmiPhanLoai = document.getElementById('bmi-phan-loai');
+
+    function tinhVaPhanLoaiBMI(canNang, chieuCao) {
+      const bmi = canNang / (chieuCao * chieuCao);
+      let phanLoai = '';
+      let mauSac = '';
+
+      if (bmi < 18.5) {
+        phanLoai = 'Thiếu cân';
+        mauSac = '#e67e22';
+      } else if (bmi < 25) {
+        phanLoai = 'Bình thường';
+        mauSac = '#28a745';
+      } else {
+        phanLoai = 'Thừa cân';
+        mauSac = '#dc3545';
+      }
+
+      return { bmi, phanLoai, mauSac };
+    }
+
+    btnTinhBmi.addEventListener('click', function () {
+      const canNang = parseFloat(inputCanNang.value);
+      const chieuCao = parseFloat(inputChieuCao.value);
+
+      divKetQua.style.display = 'block';
+
+      if (Number.isNaN(canNang) || Number.isNaN(chieuCao) || canNang <= 0 || chieuCao <= 0) {
+        divBmiSo.textContent = 'Dữ liệu chưa hợp lệ';
+        divBmiPhanLoai.textContent = 'Vui lòng nhập cân nặng (kg) và chiều cao (m) lớn hơn 0.';
+        divBmiPhanLoai.style.color = '#dc3545';
+        return;
+      }
+
+      const { bmi, phanLoai, mauSac } = tinhVaPhanLoaiBMI(canNang, chieuCao);
+
+      divBmiSo.textContent = `Chỉ số BMI: ${bmi.toFixed(2)}`;
+      divBmiPhanLoai.textContent = `Phân loại: ${phanLoai}`;
+      divBmiPhanLoai.style.color = mauSac;
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập K4: Phân Trang Danh Sách</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      line-height: 1.6;
+      max-width: 500px;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    li {
+      padding: 10px 14px;
+      border-bottom: 1px solid #eee;
+    }
+    li:last-child {
+      border-bottom: none;
+    }
+    li:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    .pagination {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .pagination button {
+      padding: 8px 14px;
+      font-size: 15px;
+      cursor: pointer;
+      border: 1px solid #007bff;
+      background-color: #ffffff;
+      color: #007bff;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+    .pagination button:hover {
+      background-color: #e6f0ff;
+    }
+    .pagination button.active {
+      background-color: #007bff;
+      color: #ffffff;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Danh sách 50 mục (10 mục/trang)</h2>
+  <ul id="danh-sach"></ul>
+  <div id="phan-trang" class="pagination"></div>
+
+  <script>
+    // 1. Tạo dữ liệu mẫu gồm 50 mục
+    const duLieu = [];
+    for (let i = 1; i <= 50; i++) {
+      duLieu.push(`Mục số ${i}`);
+    }
+
+    const soMucMoiTrang = 10;
+    const tongSoTrang = Math.ceil(duLieu.length / soMucMoiTrang);
+    let trangHienTai = 1;
+
+    const ulDanhSach = document.getElementById('danh-sach');
+    const divPhanTrang = document.getElementById('phan-trang');
+
+    // 2. Hàm hiển thị danh sách của một trang cụ thể
+    function hienThiTrang(trang) {
+      trangHienTai = trang;
+      ulDanhSach.innerHTML = '';
+
+      // Tính vị trí bắt đầu và kết thúc trong mảng
+      const batDau = (trang - 1) * soMucMoiTrang;
+      const ketThuc = batDau + soMucMoiTrang;
+      const duLieuTrang = duLieu.slice(batDau, ketThuc);
+
+      // Tạo từng thẻ <li> cho trang hiện tại
+      duLieuTrang.forEach(function (muc) {
+        const li = document.createElement('li');
+        li.textContent = muc;
+        ulDanhSach.appendChild(li);
+      });
+
+      // Cập nhật trạng thái nút đang chọn
+      capNhatNutPhanTrang();
+    }
+
+    // 3. Hàm tạo các nút phân trang (1, 2, 3, 4, 5)
+    function taoNutPhanTrang() {
+      divPhanTrang.innerHTML = '';
+
+      for (let i = 1; i <= tongSoTrang; i++) {
+        const btn = document.createElement('button');
+        btn.textContent = i;
+
+        btn.addEventListener('click', function () {
+          hienThiTrang(i);
+        });
+
+        divPhanTrang.appendChild(btn);
+      }
+    }
+
+    // 4. Hàm làm nổi bật nút của trang hiện tại
+    function capNhatNutPhanTrang() {
+      const cacNut = divPhanTrang.querySelectorAll('button');
+      cacNut.forEach(function (btn, index) {
+        if (index + 1 === trangHienTai) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    // Khởi tạo ban đầu
+    taoNutPhanTrang();
+    hienThiTrang(1);
+  </script>
+
+</body>
+</html>

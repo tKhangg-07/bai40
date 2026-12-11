@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập T4: Chuyển đổi Dark Mode</title>
+  <style>
+    /* Giao diện sáng mặc định */
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      line-height: 1.6;
+      background-color: #ffffff;
+      color: #222222;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Giao diện tối khi body có class "dark" */
+    body.dark {
+      background-color: #121212;
+      color: #f1f1f1;
+    }
+
+    button {
+      padding: 10px 18px;
+      font-size: 16px;
+      cursor: pointer;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background-color: #f0f0f0;
+      color: #222222;
+    }
+
+    body.dark button {
+      background-color: #2c2c2c;
+      color: #f1f1f1;
+      border-color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Chế độ Sáng / Tối (Dark Mode)</h2>
+  <p>Bấm vào nút bên dưới để chuyển đổi giao diện.</p>
+  <button id="btn-toggle">Chuyển sang Dark Mode</button>
+
+  <script>
+    const btnToggle = document.getElementById('btn-toggle');
+
+    btnToggle.addEventListener('click', function () {
+      // Thêm class 'dark' nếu chưa có, hoặc xóa đi nếu đã có
+      document.body.classList.toggle('dark');
+
+      // Cập nhật chữ trên nút cho phù hợp với trạng thái hiện tại
+      if (document.body.classList.contains('dark')) {
+        btnToggle.textContent = 'Chuyển sang Light Mode';
+      } else {
+        btnToggle.textContent = 'Chuyển sang Dark Mode';
+      }
+    });
+  </script>
+
+</body>
+</html>

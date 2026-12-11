@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập K7: Hiệu Ứng Parallax Scrolling</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+      color: #222222;
+      background-color: #f4f6f8;
+    }
+
+    /* Khung chứa hiệu ứng Parallax */
+    .parallax-section {
+      position: relative;
+      height: 85vh;
+      overflow: hidden; /* Cắt phần ảnh tràn ra ngoài khi dịch chuyển */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    /* Lớp ảnh nền sẽ di chuyển chậm hơn khi cuộn */
+    .parallax-bg {
+      position: absolute;
+      top: -20%;
+      left: 0;
+      width: 100%;
+      height: 140%; /* Tăng chiều cao để khi dịch chuyển không bị hở viền */
+      background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      will-change: transform;
+      z-index: 1;
+    }
+
+    /* Nội dung phía trước cuộn với tốc độ bình thường */
+    .parallax-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      padding: 24px;
+    }
+
+    .parallax-content h1 {
+      font-size: 40px;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .parallax-content p {
+      font-size: 18px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Phần nội dung tiếp theo để tạo độ dài cuộn trang */
+    .content-section {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .content-section h2 {
+      margin-bottom: 16px;
+      font-size: 28px;
+      color: #007bff;
+    }
+
+    .content-section p {
+      margin-bottom: 16px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="parallax-section" id="parallax-hero">
+    <!-- data-speed càng nhỏ (< 1), ảnh nền di chuyển chậm hơn nội dung -->
+    <div class="parallax-bg" id="parallax-bg" data-speed="0.4"></div>
+    <div class="parallax-content">
+      <h1>Hiệu Ứng Parallax Scrolling</h1>
+      <p>Cuộn trang xuống để quan sát ảnh nền dịch chuyển chậm hơn so với nội dung văn bản.</p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>Nội dung tiếp theo của trang</h2>
+    <p>
+      Hiệu ứng thị sai (parallax) xảy ra khi các lớp hình ảnh ở xa (như ảnh nền) di chuyển
+      với tốc độ khác với các lớp ở gần (như chữ hoặc thẻ nội dung) khi người dùng cuộn chuột.
+    </p>
+    <p>
+      Trong bài tập này, phần tử <code>.parallax-bg</code> được dịch chuyển theo trục dọc
+      dựa vào vị trí cuộn hiện tại của khung nhìn, tạo cảm giác có chiều sâu trực quan.
+    </p>
+    <p>
+      Hãy thử cuộn lên và cuộn xuống nhiều lần để thấy sự chênh lệch tốc độ giữa ảnh nền
+      và văn bản. Bạn cũng có thể đổi giá trị <code>data-speed</code> (ví dụ <code>0.2</code>,
+      <code>0.5</code> hoặc <code>-0.2</code>) để thử các mức thị sai khác nhau.
+    </p>
+  </section>
+
+  <script>
+    const section = document.getElementById('parallax-hero');
+    const bg = document.getElementById('parallax-bg');
+    const speed = parseFloat(bg.dataset.speed) || 0.4;
+
+    let ticking = false;
+
+    function capNhatParallax() {
+      // Vị trí của section so với đỉnh khung nhìn trình duyệt
+      const rect = section.getBoundingClientRect();
+
+      // Chỉ tính toán khi section đang nằm trong hoặc gần khung nhìn
+      if (rect.bottom >= 0 && rect.top <= window.innerHeight) {
+        // Khi cuộn xuống, rect.top giảm -> nhân với speed để tạo độ lệch nhẹ hơn tốc độ cuộn
+        const offsetY = -rect.top * speed;
+        bg.style.transform = `translate3d(0, ${offsetY}px, 0)`;
+      }
+
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        // Đồng bộ cập nhật theo nhịp làm mới khung hình của trình duyệt (60fps+)
+        window.requestAnimationFrame(capNhatParallax);
+        ticking = true;
+      }
+    }, { passive: true });
+
+    // Cập nhật vị trí ngay khi tải trang
+    capNhatParallax();
+  </script>
+
+</body>
+</html>

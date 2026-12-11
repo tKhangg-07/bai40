@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập T5: Đồng hồ đếm ngược</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    #dong-ho {
+      font-size: 48px;
+      font-weight: bold;
+      color: #007bff;
+      margin: 16px 0;
+    }
+    button {
+      padding: 8px 16px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 4px;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Đồng hồ đếm ngược</h2>
+  <div id="dong-ho">10</div>
+  <button id="btn-bat-dau">Bắt đầu đếm ngược</button>
+
+  <script>
+    const dongHo = document.getElementById('dong-ho');
+    const btnBatDau = document.getElementById('btn-bat-dau');
+    let timerId = null;
+
+    function batDauDemNguoc() {
+      // Xóa bộ đếm cũ nếu đang chạy để tránh chạy chồng chéo khi bấm nhiều lần
+      clearInterval(timerId);
+
+      let thoiGian = 10;
+      dongHo.textContent = thoiGian;
+      dongHo.style.color = '#007bff';
+
+      // Lặp lại mỗi 1000ms (1 giây)
+      timerId = setInterval(function () {
+        thoiGian--;
+        dongHo.textContent = thoiGian;
+
+        // Khi đếm về 0 thì dừng bộ đếm
+        if (thoiGian <= 0) {
+          clearInterval(timerId);
+          dongHo.textContent = 'Hết giờ! (0)';
+          dongHo.style.color = '#dc3545';
+        }
+      }, 1000);
+    }
+
+    btnBatDau.addEventListener('click', batDauDemNguoc);
+  </script>
+
+</body>
+</html>

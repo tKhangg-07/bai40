@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập K6: Xử Lý Sự Kiện Bàn Phím</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      height: 100vh;
+      overflow: hidden;
+      background-color: #f4f6f8;
+    }
+
+    .huong-dan {
+      margin-bottom: 16px;
+      color: #333;
+    }
+
+    #khung-di-chuyen {
+      position: relative;
+      width: 400px;
+      height: 450px;
+      border: 2px dashed #bbb;
+      border-radius: 8px;
+      background-color: #ffffff;
+    }
+
+    #khoi-div {
+      position: absolute;
+      top: 180px;
+      left: 140px;
+      width: 120px;
+      height: 80px;
+      background-color: #28a745;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: bold;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      transition: top 0.08s linear;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="huong-dan">
+    <h2>Điều khiển bằng phím mũi tên</h2>
+    <p>Nhấn phím <strong>Mũi tên Lên (↑)</strong> hoặc <strong>Mũi tên Xuống (↓)</strong> để di chuyển khối.</p>
+  </div>
+
+  <div id="khung-di-chuyen">
+    <div id="khoi-div">Khối di chuyển</div>
+  </div>
+
+  <script>
+    const khung = document.getElementById('khung-di-chuyen');
+    const khoiDiv = document.getElementById('khoi-div');
+
+    let viTriTop = 180; // Tọa độ ban đầu (px)
+    const buocNhay = 15; // Khoảng cách mỗi lần bấm phím (px)
+
+    function xuLyBanPhim(event) {
+      // Giới hạn di chuyển tối đa bên trong khung
+      const gioiHanDuoi = khung.clientHeight - khoiDiv.offsetHeight;
+
+      if (event.key === 'ArrowUp') {
+        event.preventDefault(); // Ngăn trang web bị cuộn mặc định
+        viTriTop = Math.max(0, viTriTop - buocNhay);
+        khoiDiv.style.top = viTriTop + 'px';
+      } else if (event.key === 'ArrowDown') {
+        event.preventDefault(); // Ngăn trang web bị cuộn mặc định
+        viTriTop = Math.min(gioiHanDuoi, viTriTop + buocNhay);
+        khoiDiv.style.top = viTriTop + 'px';
+      }
+    }
+
+    // Lắng nghe sự kiện keydown trên toàn bộ tài liệu
+    document.addEventListener('keydown', xuLyBanPhim);
+  </script>
+
+</body>
+</html>
